@@ -1,31 +1,33 @@
 # Bitcoin MCP
 
-Servidor [Model Context Protocol](https://modelcontextprotocol.io/) para consultar dados da blockchain Bitcoin pela API pública da [mempool.space](https://mempool.space/). A comunicação MCP usa `stdio`.
+English | [Português](./README.pt-BR.md)
 
-## Funcionalidades
+A [Model Context Protocol](https://modelcontextprotocol.io/) server for querying Bitcoin blockchain data through the public [mempool.space](https://mempool.space/) API. MCP communication uses `stdio`.
 
-| Área | Ferramentas |
+## Features
+
+| Area | Tools |
 | --- | --- |
-| Transações | `get-transaction`, `get-transaction-status`, `get-transaction-merkle-proof`, `get-transaction-times` |
-| Endereços | `get-address`, `get-address-transactions`, `get-address-utxo` |
-| Blocos | `get-block`, `get-block-by-height`, `get-block-header`, `get-block-height`, `get-block-timestamp` |
-| Rede | `get-network-stats` |
-| Acelerador | `get-public-accelerations` (somente leitura) |
+| Transactions | `get-transaction`, `get-transaction-status`, `get-transaction-merkle-proof`, `get-transaction-times` |
+| Addresses | `get-address`, `get-address-transactions`, `get-address-utxo` |
+| Blocks | `get-block`, `get-block-by-height`, `get-block-header`, `get-block-height`, `get-block-timestamp` |
+| Network | `get-network-stats` |
+| Accelerator | `get-public-accelerations` (read-only) |
 
-As ferramentas validam os parâmetros e retornam os dados em JSON. O servidor não envia transações nem solicita acelerações.
+Tools validate their inputs and return JSON data. The server does not broadcast transactions or submit acceleration requests.
 
-## Executar localmente
+## Run locally
 
-Requer Node.js e npm.
+Requires Node.js and npm.
 
 ```bash
 npm ci
 npm start
 ```
 
-Por segurança e reprodutibilidade, o `package-lock.json` é mantido e distribuído junto com o projeto. Ele registra as versões e integridades das dependências; em instalações limpas, use `npm ci` para instalar exatamente o que está registrado.
+For security and reproducibility, `package-lock.json` is kept and distributed with the project. It records dependency versions and integrity hashes; use `npm ci` in clean environments to install the exact locked dependencies.
 
-O processo MCP fica aguardando conexões em `stdio`; normalmente, ele é iniciado pelo seu cliente MCP. O arquivo [`.mcp.json`](./.mcp.json) já contém a configuração local:
+The MCP process waits for connections over `stdio` and is usually started by an MCP client. The [`.mcp.json`](./.mcp.json) file contains the local configuration:
 
 ```json
 {
@@ -39,39 +41,39 @@ O processo MCP fica aguardando conexões em `stdio`; normalmente, ele é iniciad
 }
 ```
 
-Abra o projeto no cliente MCP para que ele inicie o servidor a partir da raiz do projeto.
+Open the project in your MCP client so it can start the server from the project root.
 
-## Configuração
+## Configuration
 
-As variáveis são opcionais; os padrões apontam para a API pública da mempool.space.
+Both variables are optional; the defaults point to the public mempool.space API.
 
-| Variável | Padrão |
+| Variable | Default |
 | --- | --- |
 | `MEMPOOL_API_URL` | `https://mempool.space/api` |
 | `MEMPOOL_SERVICES_API_URL` | `https://mempool.space/api/v1/services` |
 
-Os valores de exemplo estão em [`src/config/.env.example`](./src/config/.env.example). O projeto lê variáveis do ambiente do processo; não carrega arquivos `.env` automaticamente. Configure-as no ambiente do cliente MCP ou no terminal antes de iniciar o servidor.
+Example values are in [`src/config/.env.example`](./src/config/.env.example). The project reads variables from the process environment and does not load `.env` files automatically. Set them in the MCP client's environment or in your terminal before starting the server.
 
-## Desenvolvimento
+## Development
 
 ```bash
 npm run typecheck
 npm test
 ```
 
-## Estrutura
+## Project structure
 
 ```text
 src/
-├── main.ts       # Inicialização do servidor stdio
-├── config/       # Configuração do ambiente e exemplo de variáveis
-├── server/       # Criação e registro das ferramentas MCP
-├── services/     # Cliente HTTP da API mempool.space
-├── tools/        # Ferramentas de endereços, blocos, rede e transações
-├── types/        # Tipos compartilhados
-└── utils/        # Validação, testes de validação, respostas e logger
+├── main.ts       # stdio server entry point
+├── config/       # Environment configuration and variable example
+├── server/       # MCP server setup and tool registration
+├── services/     # mempool.space API client
+├── tools/        # Address, block, network, and transaction tools
+├── types/        # Shared types
+└── utils/        # Validation, validation tests, responses, and logger
 ```
 
-## Estado do projeto
+## Project status
 
-Este projeto ainda não foi empacotado como pacote Node.js nem publicado em um registry ou repositório remoto. Por enquanto, é executado localmente. Preparar o pacote e sua publicação está registrado como tarefa futura da sessão.
+This project has not yet been packaged as a Node.js package or published to a package registry or remote repository. For now, it runs locally. Preparing and publishing the package is tracked as a future task.
