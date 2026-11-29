@@ -1,0 +1,9 @@
+{
+	"mcpServers": {
+		"mcp-blockchain-info": {
+			"type": "stdio",
+			"command": "npm",
+			"args": ["run", "start"]
+		}
+	}
+}
